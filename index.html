@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Sakura Tokyo | AI Concierge</title>
+
+  <!-- OGP -->
+  <meta property="og:title" content="Hotel Sakura Tokyo - AI Concierge">
+  <meta property="og:description" content="Your personal AI concierge. Ask anything about our hotel, dining, and local experiences.">
+  <meta property="og:type" content="website">
+  <meta name="description" content="Hotel Sakura Tokyo AI Concierge - Get instant help with hotel services, dining recommendations, and local attractions in multiple languages.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Favicon (placeholder) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+
+  <!-- ===== Inline Styles (for Google Drive file:// compatibility) ===== -->
+  <style>
+:root {
+  --color-primary: #1B2A4A;
+  --color-primary-light: #2C3E6B;
+  --color-accent: #C8A96E;
+  --color-accent-light: #E2CB94;
+  --color-bg: #FFFFFF;
+  --color-bg-soft: #F7F8FA;
+  --color-bg-warm: #FAFAF8;
+  --color-text: #1A1A2E;
+  --color-text-muted: #6B7280;
+  --color-text-light: #9CA3AF;
+  --color-border: #E5E7EB;
+  --color-white: #FFFFFF;
+  --font-sans: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.5rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -1px rgba(0,0,0,0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.08), 0 10px 10px -5px rgba(0,0,0,0.03);
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { font-family: var(--font-sans); font-size: var(--font-size-base); line-height: 1.6; color: var(--color-text); background-color: var(--color-bg); }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+.container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 var(--space-6); }
+.header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--color-border); transition: box-shadow var(--transition-base); }
+.header--scrolled { box-shadow: var(--shadow-md); }
+.header__inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.header__logo { display: flex; align-items: center; gap: var(--space-2); font-weight: 600; font-size: var(--font-size-lg); color: var(--color-primary); transition: opacity var(--transition-fast); }
+.header__logo:hover { opacity: 0.8; }
+.header__logo-icon { font-size: 1.5rem; }
+.header__logo-text { letter-spacing: -0.02em; }
+.lang-switch { display: flex; align-items: center; gap: var(--space-1); background: var(--color-bg-soft); border-radius: var(--radius-full); padding: 3px; }
+.lang-switch__btn { padding: var(--space-1) var(--space-3); font-size: var(--font-size-sm); font-weight: 500; color: var(--color-text-muted); border-radius: var(--radius-full); transition: all var(--transition-fast); line-height: 1.5; }
+.lang-switch__btn:hover { color: var(--color-text); }
+.lang-switch__btn.active { background: var(--color-white); color: var(--color-primary); box-shadow: var(--shadow-sm); }
+.hero { padding-top: calc(64px + var(--space-16)); padding-bottom: var(--space-20); background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-warm) 100%); text-align: center; }
+.hero__inner { max-width: 680px; margin: 0 auto; }
+.hero__badge { display: inline-block; padding: var(--space-2) var(--space-4); background: var(--color-bg-soft); border: 1px solid var(--color-border); border-radius: var(--radius-full); font-size: var(--font-size-sm); font-weight: 500; color: var(--color-accent); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: var(--space-6); }
+.hero__title { font-size: var(--font-size-4xl); font-weight: 700; line-height: 1.15; color: var(--color-primary); margin-bottom: var(--space-6); letter-spacing: -0.03em; }
+.hero__title-accent { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero__subtitle { font-size: var(--font-size-lg); color: var(--color-text-muted); line-height: 1.7; margin-bottom: var(--space-10); max-width: 560px; margin-left: auto; margin-right: auto; }
+.hero__cta { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-4) var(--space-8); background: var(--color-primary); color: var(--color-white); font-size: var(--font-size-base); font-weight: 600; border-radius: var(--radius-full); transition: all var(--transition-base); box-shadow: var(--shadow-md); }
+.hero__cta:hover { background: var(--color-primary-light); box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+.hero__cta:active { transform: translateY(0); }
+.hero__cta-icon { flex-shrink: 0; }
+.section-title { font-size: var(--font-size-3xl); font-weight: 700; color: var(--color-primary); text-align: center; margin-bottom: var(--space-3); letter-spacing: -0.02em; }
+.section-subtitle { font-size: var(--font-size-lg); color: var(--color-text-muted); text-align: center; margin-bottom: var(--space-12); }
+.how-it-works { padding: var(--space-20) 0; background: var(--color-bg); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); }
+.step { position: relative; text-align: center; padding: var(--space-8) var(--space-6); border-radius: var(--radius-xl); background: var(--color-bg-soft); border: 1px solid var(--color-border); transition: all var(--transition-base); }
+.step:hover { border-color: var(--color-accent-light); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.step__number { position: absolute; top: var(--space-4); left: var(--space-4); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: var(--font-size-sm); font-weight: 700; color: var(--color-accent); background: var(--color-white); border: 1.5px solid var(--color-accent-light); border-radius: var(--radius-full); }
+.step__icon { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin: 0 auto var(--space-5); background: var(--color-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); color: var(--color-primary); }
+.step__title { font-size: var(--font-size-xl); font-weight: 600; color: var(--color-primary); margin-bottom: var(--space-3); }
+.step__desc { font-size: var(--font-size-sm); color: var(--color-text-muted); line-height: 1.7; }
+.features { padding: var(--space-20) 0; background: var(--color-bg-warm); }
+.features__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); }
+.feature-card { padding: var(--space-8); background: var(--color-white); border-radius: var(--radius-xl); border: 1px solid var(--color-border); transition: all var(--transition-base); }
+.feature-card:hover { border-color: var(--color-accent-light); box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.feature-card__icon { font-size: 2rem; margin-bottom: var(--space-4); }
+.feature-card__title { font-size: var(--font-size-xl); font-weight: 600; color: var(--color-primary); margin-bottom: var(--space-2); }
+.feature-card__desc { font-size: var(--font-size-sm); color: var(--color-text-muted); line-height: 1.7; }
+.footer { padding: var(--space-12) 0; background: var(--color-primary); color: rgba(255,255,255,0.8); }
+.footer__inner { text-align: center; }
+.footer__brand { display: flex; align-items: center; justify-content: center; gap: var(--space-2); margin-bottom: var(--space-4); }
+.footer__logo-icon { font-size: 1.25rem; }
+.footer__logo-text { font-size: var(--font-size-lg); font-weight: 600; color: var(--color-white); }
+.footer__info { margin-bottom: var(--space-4); }
+.footer__info p { font-size: var(--font-size-sm); margin-bottom: var(--space-1); }
+.footer__links { margin-bottom: var(--space-6); }
+.footer__link { font-size: var(--font-size-sm); color: rgba(255,255,255,0.6); transition: color var(--transition-fast); }
+.footer__link:hover { color: var(--color-white); }
+.footer__copyright { font-size: var(--font-size-xs); color: rgba(255,255,255,0.4); }
+@media (max-width: 768px) {
+  .hero__title { font-size: var(--font-size-3xl); }
+  .hero__subtitle { font-size: var(--font-size-base); }
+  .section-title { font-size: var(--font-size-2xl); }
+  .steps { grid-template-columns: 1fr; gap: var(--space-4); }
+  .features__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .container { padding: 0 var(--space-4); }
+  .header__inner { height: 56px; }
+  .header__logo-text { font-size: var(--font-size-base); }
+  .hero { padding-top: calc(56px + var(--space-10)); padding-bottom: var(--space-12); }
+  .hero__title { font-size: var(--font-size-2xl); }
+  .hero__badge { font-size: var(--font-size-xs); }
+  .how-it-works, .features { padding: var(--space-12) 0; }
+  .step { padding: var(--space-6) var(--space-4); }
+  .feature-card { padding: var(--space-6); }
+}
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.hero__badge, .hero__title, .hero__subtitle, .hero__cta { animation: fadeInUp 0.6s ease forwards; opacity: 0; }
+.hero__badge { animation-delay: 0.1s; }
+.hero__title { animation-delay: 0.2s; }
+.hero__subtitle { animation-delay: 0.3s; }
+.hero__cta { animation-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="header__logo">
+        <span class="header__logo-icon">🌸</span>
+        <span class="header__logo-text">Hotel Sakura Tokyo</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-switch__btn" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-switch__btn" data-lang="ja" aria-pressed="false">JP</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Hero Section ===== -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__badge">
+        <span data-lang-en="AI-Powered Concierge" data-lang-ja="AI コンシェルジュ">AI-Powered Concierge</span>
+      </div>
+      <h1 class="hero__title">
+        <span data-lang-en="Welcome to" data-lang-ja="ようこそ">Welcome to</span><br>
+        <span class="hero__title-accent">Hotel Sakura Tokyo</span>
+      </h1>
+      <p class="hero__subtitle">
+        <span data-lang-en="Your personal AI concierge is here to help — ask about our restaurants, spa, local dining, sightseeing, and more. Available in any language, 24/7." data-lang-ja="AIコンシェルジュが、レストラン、スパ、周辺の飲食店、観光スポットなど、あらゆるご質問にお答えします。多言語対応・24時間ご利用いただけます。">Your personal AI concierge is here to help — ask about our restaurants, spa, local dining, sightseeing, and more. Available in any language, 24/7.</span>
+      </p>
+      <button class="hero__cta" id="open-chat-btn">
+        <svg class="hero__cta-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span data-lang-en="Start a Conversation" data-lang-ja="チャットを始める">Start a Conversation</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== How It Works Section ===== -->
+  <section class="how-it-works">
+    <div class="container">
+      <h2 class="section-title">
+        <span data-lang-en="How It Works" data-lang-ja="ご利用方法">How It Works</span>
+      </h2>
+      <p class="section-subtitle">
+        <span data-lang-en="Get personalized help in just 3 simple steps" data-lang-ja="3つの簡単なステップでご利用いただけます">Get personalized help in just 3 simple steps</span>
+      </p>
+
+      <div class="steps">
+        <!-- Step 1 -->
+        <div class="step">
+          <div class="step__number">1</div>
+          <div class="step__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="7" y1="7" x2="7" y2="7.01"></line>
+              <line x1="17" y1="7" x2="17" y2="7.01"></line>
+              <line x1="7" y1="17" x2="7" y2="17.01"></line>
+              <line x1="17" y1="17" x2="17" y2="17.01"></line>
+              <line x1="12" y1="7" x2="12" y2="17"></line>
+              <line x1="7" y1="12" x2="17" y2="12"></line>
+            </svg>
+          </div>
+          <h3 class="step__title">
+            <span data-lang-en="Scan QR Code" data-lang-ja="QRコードをスキャン">Scan QR Code</span>
+          </h3>
+          <p class="step__desc">
+            <span data-lang-en="Find the QR code in your room or at the front desk and scan it with your phone camera." data-lang-ja="お部屋やフロントデスクに設置されたQRコードをスマートフォンのカメラで読み取ってください。">Find the QR code in your room or at the front desk and scan it with your phone camera.</span>
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step">
+          <div class="step__number">2</div>
+          <div class="step__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <h3 class="step__title">
+            <span data-lang-en="Chat with AI" data-lang-ja="AIとチャット">Chat with AI</span>
+          </h3>
+          <p class="step__desc">
+            <span data-lang-en="Ask anything in your language — restaurant menus, spa services, local recommendations, and more." data-lang-ja="レストランのメニュー、スパのサービス、周辺のおすすめスポットなど、お好きな言語でお気軽にご質問ください。">Ask anything in your language — restaurant menus, spa services, local recommendations, and more.</span>
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step">
+          <div class="step__number">3</div>
+          <div class="step__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+              <line x1="9" y1="9" x2="9.01" y2="9"></line>
+              <line x1="15" y1="9" x2="15.01" y2="9"></line>
+            </svg>
+          </div>
+          <h3 class="step__title">
+            <span data-lang-en="Enjoy Your Stay" data-lang-ja="滞在をお楽しみください">Enjoy Your Stay</span>
+          </h3>
+          <p class="step__desc">
+            <span data-lang-en="Get exclusive coupons for partner restaurants and discover hidden gems around Asakusa." data-lang-ja="提携レストランの限定クーポンを受け取り、浅草周辺の隠れた名所を発見しましょう。">Get exclusive coupons for partner restaurants and discover hidden gems around Asakusa.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Features Section ===== -->
+  <section class="features">
+    <div class="container">
+      <h2 class="section-title">
+        <span data-lang-en="What You Can Ask" data-lang-ja="こんなことが聞けます">What You Can Ask</span>
+      </h2>
+
+      <div class="features__grid">
+        <div class="feature-card">
+          <div class="feature-card__icon">🍽️</div>
+          <h3 class="feature-card__title">
+            <span data-lang-en="Restaurant & Dining" data-lang-ja="レストラン・お食事">Restaurant & Dining</span>
+          </h3>
+          <p class="feature-card__desc">
+            <span data-lang-en="Menus, hours, and recommendations from our in-house restaurant Kacho and partner restaurants nearby." data-lang-ja="館内レストラン「花鳥」や提携飲食店のメニュー、営業時間、おすすめ情報をご案内します。">Menus, hours, and recommendations from our in-house restaurant Kacho and partner restaurants nearby.</span>
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon">💆</div>
+          <h3 class="feature-card__title">
+            <span data-lang-en="Spa & Wellness" data-lang-ja="スパ・ウェルネス">Spa & Wellness</span>
+          </h3>
+          <p class="feature-card__desc">
+            <span data-lang-en="Explore our Zen Spa treatments, gym facilities, and relaxation options." data-lang-ja="Zen Spaのトリートメント、ジムの設備、リラクゼーションオプションをご紹介します。">Explore our Zen Spa treatments, gym facilities, and relaxation options.</span>
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon">🗼</div>
+          <h3 class="feature-card__title">
+            <span data-lang-en="Local Attractions" data-lang-ja="周辺観光スポット">Local Attractions</span>
+          </h3>
+          <p class="feature-card__desc">
+            <span data-lang-en="Discover the best of Asakusa — Senso-ji Temple, Tokyo Skytree, Sumida River cruises, and more." data-lang-ja="浅草寺、東京スカイツリー、隅田川クルーズなど、浅草の魅力をご案内します。">Discover the best of Asakusa — Senso-ji Temple, Tokyo Skytree, Sumida River cruises, and more.</span>
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon">🌐</div>
+          <h3 class="feature-card__title">
+            <span data-lang-en="Any Language" data-lang-ja="多言語対応">Any Language</span>
+          </h3>
+          <p class="feature-card__desc">
+            <span data-lang-en="Speak in English, Japanese, Chinese, Korean, Thai, or any other language — our AI understands you." data-lang-ja="英語、日本語、中国語、韓国語、タイ語など、あらゆる言語でご利用いただけます。">Speak in English, Japanese, Chinese, Korean, Thai, or any other language — our AI understands you.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logo-icon">🌸</span>
+        <span class="footer__logo-text">Hotel Sakura Tokyo</span>
+      </div>
+      <div class="footer__info">
+        <p>
+          <span data-lang-en="1-2-3 Asakusa, Taito-ku, Tokyo 111-0032" data-lang-ja="〒111-0032 東京都台東区浅草1-2-3">1-2-3 Asakusa, Taito-ku, Tokyo 111-0032</span>
+        </p>
+        <p>
+          <span data-lang-en="Front Desk: 03-XXXX-XXXX" data-lang-ja="フロントデスク: 03-XXXX-XXXX">Front Desk: 03-XXXX-XXXX</span>
+        </p>
+      </div>
+      <div class="footer__links">
+        <a href="#" class="footer__link">
+          <span data-lang-en="Privacy Policy" data-lang-ja="プライバシーポリシー">Privacy Policy</span>
+        </a>
+      </div>
+      <p class="footer__copyright">&copy; 2026 Hotel Sakura Tokyo. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ===== Inline Scripts (for Google Drive file:// compatibility) ===== -->
+  <script>
+(function () {
+  'use strict';
+  var STORAGE_KEY = 'hotel-sakura-lang', DEFAULT_LANG = 'en';
+  function getSavedLang() { try { return localStorage.getItem(STORAGE_KEY) || DEFAULT_LANG; } catch(e) { return DEFAULT_LANG; } }
+  function saveLang(lang) { try { localStorage.setItem(STORAGE_KEY, lang); } catch(e) {} }
+  function applyLanguage(lang) {
+    document.documentElement.lang = lang === 'ja' ? 'ja' : 'en';
+    document.querySelectorAll('[data-lang-en]').forEach(function(el) {
+      el.textContent = (lang === 'ja' && el.getAttribute('data-lang-ja')) ? el.getAttribute('data-lang-ja') : el.getAttribute('data-lang-en');
+    });
+    document.querySelectorAll('.lang-switch__btn').forEach(function(btn) {
+      var isActive = btn.getAttribute('data-lang') === lang;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+    saveLang(lang);
+  }
+  function initLanguageSwitcher() {
+    applyLanguage(getSavedLang());
+    document.querySelectorAll('.lang-switch__btn').forEach(function(btn) {
+      btn.addEventListener('click', function() { applyLanguage(this.getAttribute('data-lang')); });
+    });
+  }
+  function initHeaderScroll() {
+    var header = document.querySelector('.header');
+    if (!header) return;
+    function onScroll() { header.classList.toggle('header--scrolled', window.scrollY > 10); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+  function initDifyChatBubble() {
+    var DIFY_TOKEN = 'viUK0exI2tLdY64a';
+    if (DIFY_TOKEN === 'YOUR_DIFY_TOKEN_HERE') {
+      console.warn('[AI Concierge] Dify token not configured. Set your token in index.html to enable the chat widget.');
+      return;
+    }
+    window.difyChatbotConfig = {
+      token: DIFY_TOKEN,
+      inputs: {},
+      systemVariables: {},
+      userVariables: {}
+    };
+    var s = document.createElement('script');
+    s.src = 'https://udify.app/embed.min.js';
+    s.id = DIFY_TOKEN;
+    s.defer = true;
+    document.body.appendChild(s);
+    var style = document.createElement('style');
+    style.textContent = '#dify-chatbot-bubble-button { background-color: #1C64F2 !important; } #dify-chatbot-bubble-window { width: 24rem !important; height: 40rem !important; }';
+    document.head.appendChild(style);
+  }
+  function initCTAButton() {
+    var btn = document.getElementById('open-chat-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function() {
+      var cb = document.querySelector('#dify-chatbot-bubble-button');
+      if (cb) cb.click(); else window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    });
+  }
+  function initScrollAnimations() {
+    if (!('IntersectionObserver' in window)) return;
+    var els = document.querySelectorAll('.step, .feature-card');
+    els.forEach(function(el) { el.style.opacity='0'; el.style.transform='translateY(20px)'; el.style.transition='opacity 0.5s ease, transform 0.5s ease'; });
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) { if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; obs.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    els.forEach(function(el) { obs.observe(el); });
+  }
+  function init() { initLanguageSwitcher(); initHeaderScroll(); initDifyChatBubble(); initCTAButton(); initScrollAnimations(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+  </script>
+
+</body>
+</html>
